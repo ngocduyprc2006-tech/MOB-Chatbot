@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logovanlang.png">
+    <title>MOB Assistant - Giai điệu từ hư không</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body class="music-vibe">
+    <div class="star-background"></div>
+
+    <div class="gemini-container">
+        <aside class="gemini-sidebar">
+            <div class="sidebar-top">
+                <div class="logo-container">
+                    <img src="img/logovanlang.png" alt="Logo MOB" class="sidebar-logo">
+                    <span class="logo-text">MOB TEAM</span>
+                </div>
+
+                <div class="personalization-group">
+                    <p class="history-label">MOB Creative Space</p>
+                    <button class="sidebar-feature-btn" onclick="window.ui.useSuggestion('Gợi ý ý tưởng cho Studio')"><i class="fas fa-compact-disc"></i> Studio Ý Tưởng</button>
+                    <button class="sidebar-feature-btn" onclick="window.ui.useSuggestion('Tìm vibe nhạc cảm hứng')"><i class="fas fa-infinity"></i> MOB Inspiration</button>
+                    <button class="sidebar-feature-btn" onclick="window.ui.useSuggestion('Mở thư viện nhạc của MOB')"><i class="fas fa-folder-open"></i> Thư viện MOB</button>
+                </div>
+
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus-circle"></i> Khởi tạo vibe mới
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <p class="history-label">Nhật ký âm nhạc</p>
+                <div class="chat-history-list" id="chatHistoryList">
+                </div>
+                <div class="footer-actions">
+                    <button id="clearHistoryBtn" class="footer-btn"><i class="fas fa-bolt-lightning"></i> Reset</button>
+                    <button class="footer-btn"><i class="fas fa-sliders"></i> Thiết lập</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="toggleSidebar" class="header-btn" title="Menu">
+                        <i class="fas fa-bars-staggered"></i>
+                    </button>
+                    <div class="header-title">
+                        <span class="status-indicator"></span>
+                        <span class="model-name">MOB CHATBOT</span>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button id="darkModeBtn" class="header-btn" title="Chế độ tối">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="chatbox" class="chat-display">
+                <div id="messagesContainer"></div>
+
+                <div class="gemini-welcome" id="welcomeScreen">
+                    <h1><span class="gradient-text">MOB Assistant</span></h1>
+                    <h2 class="sub-welcome" id="dynamicGreeting">Chào đồng đội, hôm nay team MOB định "cook" nhạc gì?</h2>
+
+                    <div class="suggestion-container">
+                        <div class="suggestion-card" onclick="window.ui.useSuggestion('Viết hook cho bài Melodic Rap về team MOB')">
+                            <i class="fas fa-microphone-alt"></i>
+                            <p>Viết Hook Rap</p>
+                        </div>
+                        <div class="suggestion-card" onclick="window.ui.useSuggestion('Gợi ý flow cho verse Hip-hop 90s')">
+                            <i class="fas fa-wave-square"></i>
+                            <p>Tìm kiếm Flow</p>
+                        </div>
+                        <div class="suggestion-card" onclick="window.ui.useSuggestion('Tìm các hợp âm mơ mộng cho New Wave')">
+                            <i class="fas fa-keyboard"></i>
+                            <p>Hợp âm thơ mộng</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="scrollToBottom" class="scroll-btn"><i class="fas fa-chevron-down"></i></button>
+            </div>
+
+            <div class="bottom-area">
+                <div class="input-container">
+                    <button class="action-btn" title="Đính kèm"><i class="fas fa-plus"></i></button>
+                    <textarea id="userInput" placeholder="Nhập ý tưởng cho mình..." rows="1" spellcheck="false"></textarea>
+                    <button class="action-btn" title="Giọng nói"><i class="fas fa-microphone-lines"></i></button>
+                    <button id="sendBtn" class="send-action-btn" title="Gửi"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <p class="disclaimer">Sản phẩm thuộc về MOB Team. Cùng tạo nên những giai điệu bất tử nhó!!</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
